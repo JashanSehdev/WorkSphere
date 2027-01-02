@@ -15,7 +15,9 @@ const envSchema = z.object({
     FIREBASE_TOKEN_URI: z.string().url(),
     FIREBASE_AUTH_PROVIDER_CERT_URL: z.string().url(),
     FIREBASE_CERT_URL: z.string().url(),
-    FIREBASE_UNIVERSE_DOMAIN: z.string().min(1)
+    FIREBASE_UNIVERSE_DOMAIN: z.string().min(1),
+
+    DATABASE_URL:z.string().min(1, 'Database string is mandatory')
 });
 
 const parsed = envSchema.safeParse(process.env);
