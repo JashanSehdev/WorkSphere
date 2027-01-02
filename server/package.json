@@ -8,7 +8,10 @@
   "main": "app.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon src/app.js"
+    "dev": "tsx watch src/app.ts",
+    "migration:create": "node-pg-migrate create",
+    "migration:up": "node-pg-migrate up",
+    "migration:down": "node-pg-migrate down"
   },
   "dependencies": {
     "cors": "^2.8.6",
@@ -16,15 +19,26 @@
     "express": "^5.3.0",
     "firebase-admin": "^14.7.0",
     "g": "^2.0.1",
+    "node-pg-migrate": "^9.0.1",
     "nodemon": "^3.1.15",
+    "pg": "^8.23.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@typescript/native": "npm:typescript@^7.0.2",
     "ts-node": "^10.9.2",
     "tsx": "^4.23.18",
-    "typescript": "^7.1.2"
+    "typescript": "^6.0.3"
+  },
+  "nodemonConfig": {
+    "watch": [
+      "src"
+    ],
+    "ext": "ts,js,json",
+    "exec": "tsx src/app.ts"
   }
 }
